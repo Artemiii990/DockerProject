@@ -1,0 +1,8 @@
+D:\DockerProject\Backend\DockerBackend\ProductService\obj\Debug\net8.0\ProductService.csproj.AssemblyReference.cache
+D:\DockerProject\Backend\DockerBackend\ProductService\obj\Debug\net8.0\rpswa.dswa.cache.json
+D:\DockerProject\Backend\DockerBackend\ProductService\obj\Debug\net8.0\ProductService.GeneratedMSBuildEditorConfig.editorconfig
+D:\DockerProject\Backend\DockerBackend\ProductService\obj\Debug\net8.0\ProductService.AssemblyInfoInputs.cache
+D:\DockerProject\Backend\DockerBackend\ProductService\obj\Debug\net8.0\ProductService.AssemblyInfo.cs
+D:\DockerProject\Backend\DockerBackend\ProductService\obj\Debug\net8.0\ProductService.csproj.CoreCompileInputs.cache
+D:\DockerProject\Backend\DockerBackend\ProductService\obj\Debug\net8.0\ProductService.MvcApplicationPartsAssemblyInfo.cs
+D:\DockerProject\Backend\DockerBackend\ProductService\obj\Debug\net8.0\ProductService.MvcApplicationPartsAssemblyInfo.cache

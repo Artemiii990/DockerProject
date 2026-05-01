@@ -1,0 +1,64 @@
+version: "3.9"
+
+services:
+
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      SA_PASSWORD: "Your_password123"
+      ACCEPT_EULA: "Y"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sql_data:/var/opt/mssql
+
+  authservice:
+    build: ./Backend/DockerBackend/AuthService
+    ports:
+      - "5001:8080"
+    depends_on:
+      - db
+    environment:
+      - ConnectionStrings__DefaultConnection=Server=db;Database=AuthDb;User Id=sa;Password=Your_password123;TrustServerCertificate=True
+
+  productservice:
+    build: ./Backend/DockerBackend/ProductService
+    ports:
+      - "5002:8080"
+    depends_on:
+      - db
+    environment:
+      - ConnectionStrings__DefaultConnection=Server=db;Database=ShopDb;User Id=sa;Password=Your_password123;TrustServerCertificate=True
+      - Jwt__Key=THIS_IS_SUPER_SECRET_KEY_FOR_JWT_TOKEN_2026_PROJECT
+      - Jwt__Issuer=MyAuthServer
+      - Jwt__Audience=MyAuthClient
+
+  oorderservice:
+    build: ./Backend/DockerBackend/OrderService
+    ports:
+      - "5003:8080"
+    depends_on:
+      - db
+    environment:
+      - ConnectionStrings__DefaultConnection=Server=db;Database=OrderDb;User Id=sa;Password=Your_password123;TrustServerCertificate=True
+      - Jwt__Key=THIS_IS_SUPER_SECRET_KEY_FOR_JWT_TOKEN_2026_PROJECT
+      - Jwt__Issuer=MyAuthServer
+      - Jwt__Audience=MyAuthClient
+
+  backend:
+    build: ./Backend/DockerBackend/WebApplication1
+    ports:
+      - "5000:8080"
+    depends_on:
+      - db
+    environment:
+      - ConnectionStrings__DefaultConnection=Server=db;Database=ShopDb;User Id=sa;Password=Your_password123;TrustServerCertificate=True
+
+  frontend:
+    build: ./Frontend/ReactDocker
+    ports:
+      - "3000:5173"
+    command: npm run dev -- --host
+
+volumes:
+  sql_data:
